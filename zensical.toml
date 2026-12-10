@@ -1,0 +1,36 @@
+[project]
+site_name = "Automotive Bits"
+site_url = "https://andyautomotivedev.github.io/"
+site_description = "Automotive Embedded Systems and Engineering"
+site_author = "Andy"
+
+repo_url = "https://github.com/andyautomotivedev/andyautomotivedev.github.io"
+repo_name = "Automotive Bits"
+
+nav = [
+    { "首頁" = "index.md" },
+    { "關於本站" = "about.md" },
+]
+
+[project.theme]
+language = "zh-TW"
+
+features = [
+    "navigation.top",
+    "navigation.footer",
+    "content.code.copy",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "blue grey"
+accent = "cyan"
+toggle.icon = "lucide/sun"
+toggle.name = "切換深色模式"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "blue grey"
+accent = "cyan"
+toggle.icon = "lucide/moon"
+toggle.name = "切換淺色模式"

@@ -29,7 +29,7 @@ https://andyautomotivedev.github.io/
 
 ## Author
 
-Andy | Automotive Embedded Systems
+andyautomotivedev
 
 ## Disclaimer
 
