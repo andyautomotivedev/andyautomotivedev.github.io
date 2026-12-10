@@ -15,6 +15,10 @@
 - Digital Signature
 - Recovery Mode
 
+## Articles
+
+- [按下汽車啟動鍵後，車用電腦發生了什麼事？](boot-process.md)
+
 ## Status
 
 本分類的技術文章將陸續更新。
