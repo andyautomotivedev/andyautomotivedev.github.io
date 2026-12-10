@@ -21,6 +21,7 @@ nav = [
         ] },
         { "開機與安全機制" = [
             "boot-security/index.md",
+            { "車用電腦如何開機？" = "boot-security/boot-process.md" },
         ] },
         { "車用通訊" = [
             "networking/index.md",
@@ -63,3 +64,8 @@ primary = "blue grey"
 accent = "cyan"
 toggle.icon = "lucide/moon"
 toggle.name = "切換淺色模式"
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+    { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
