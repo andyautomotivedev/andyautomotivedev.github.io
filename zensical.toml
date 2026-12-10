@@ -43,7 +43,6 @@ language = "zh-TW"
 
 features = [
     "navigation.tabs",
-    "navigation.sections",
     "navigation.indexes",
     "navigation.top",
     "navigation.footer",
