@@ -17,7 +17,7 @@
 
 ## Articles
 
-- [當車用電腦無法開機，如何恢復系統？](docs/recovery-mode.md)
+- [當車用電腦無法開機，如何恢復系統？](recovery-mode.md)
 
 ## Status
 
