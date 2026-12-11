@@ -7,11 +7,14 @@ site_author = "Andy"
 repo_url = "https://github.com/andyautomotivedev/andyautomotivedev.github.io"
 repo_name = "Automotive Bits"
 
+docs_dir = "docs"
+
 [project.theme]
 language = "zh-TW"
 
 features = [
-    "navigation.tabs",
+    "navigation.sections",
+    "navigation.expand",
     "navigation.indexes",
     "navigation.top",
     "navigation.footer",
