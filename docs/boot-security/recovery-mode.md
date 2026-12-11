@@ -1,3 +1,7 @@
+---
+title: 當車用電腦無法開機，如何恢復系統？
+description: 從硬體與軟體的角度理解 Recovery Mode。
+---
 # 當車用電腦無法開機，如何恢復系統？
 
 Understanding Recovery Mode: Hardware, Firmware, and System Recovery

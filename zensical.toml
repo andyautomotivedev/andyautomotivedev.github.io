@@ -7,37 +7,6 @@ site_author = "Andy"
 repo_url = "https://github.com/andyautomotivedev/andyautomotivedev.github.io"
 repo_name = "Automotive Bits"
 
-nav = [
-    { "首頁" = "index.md" },
-    { "Knowledge Base" = [
-        { "車用電腦基礎" = [
-            "fundamentals/index.md",
-        ] },
-        { "車載電子架構" = [
-            "architecture/index.md",
-        ] },
-        { "嵌入式系統" = [
-            "embedded/index.md",
-        ] },
-        { "開機與安全機制" = [
-            "boot-security/index.md",
-            { "車用電腦如何開機？" = "boot-security/boot-process.md" },
-        ] },
-        { "車用通訊" = [
-            "networking/index.md",
-        ] },
-        { "儲存與韌體更新" = [
-            "storage-ota/index.md",
-        ] },
-        { "測試與驗證" = [
-            "validation/index.md",
-        ] },
-    ] },
-    { "Engineering Lab" = "engineering-lab/index.md" },
-    { "Perspectives" = "perspectives/index.md" },
-    { "關於本站" = "about.md" },
-]
-
 [project.theme]
 language = "zh-TW"
 
