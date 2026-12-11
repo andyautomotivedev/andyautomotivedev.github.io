@@ -17,7 +17,7 @@
 
 ## Articles
 
-- [按下汽車啟動鍵後，車用電腦發生了什麼事？](boot-process.md)
+- [當車用電腦無法開機，如何恢復系統？](docs/recovery-mode.md)
 
 ## Status
 
