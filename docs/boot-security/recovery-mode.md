@@ -99,9 +99,7 @@ flowchart TD
 ### 以 STM32F103 為例
 
 ![STM32 BOOT0 Pin](../assets/images/boot-security/recovery-mode/STM32-Boot0-Pin.webp)
-
 *Figure 2. STM32 BOOT0 Pin.*
-
 *Source: [DeepBlue Embedded](https://deepbluembedded.com/stm32-boot-modes-stm32-boot0-boot1-pins/).*
 
 STM32F103 提供 BOOT0 與 BOOT1 腳位，用來選擇處理器的啟動來源。

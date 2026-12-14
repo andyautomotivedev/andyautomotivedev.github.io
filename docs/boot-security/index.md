@@ -18,6 +18,7 @@
 ## Articles
 
 - [當車用電腦無法開機，如何恢復系統？](recovery-mode.md)
+- [如果汽車OTA更新到一半突然斷電，會怎樣？](ab-chain.md)
 
 ## Status
 
