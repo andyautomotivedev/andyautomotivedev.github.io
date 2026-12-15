@@ -14,6 +14,6 @@
 - Centralized Computing
 - Software Defined Vehicle
 
-## Status
+## Articles
 
-本分類的技術文章將陸續更新。
+- [一台汽車究竟需要多少台電腦？](why-cars-need-more-ecus.md)

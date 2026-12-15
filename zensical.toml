@@ -13,8 +13,6 @@ docs_dir = "docs"
 language = "zh-TW"
 
 features = [
-    "navigation.sections",
-    "navigation.expand",
     "navigation.indexes",
     "navigation.top",
     "navigation.footer",
