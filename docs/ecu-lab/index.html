@@ -1,44 +1,11 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ECU Engineering Simulator | Automotive Bits</title><link rel="stylesheet" href="./style.css"></head><body>
-<header><div class="brand"><div class="logo">AB<span>·</span></div><div><strong>AUTOMOTIVE BITS</strong><small>ECU ENGINEERING SIMULATOR</small></div></div><div class="header-mid"><span class="tag">MODE C</span><span>RD Laboratory</span><span class="muted">/</span><span>AB-1000</span></div><div class="header-end"><span id="saved" class="muted">● 本機存檔</span><button id="resetAll" class="quiet">重置遊戲</button><span class="version">v0.2</span></div></header>
-<main>
-<aside><div class="aside-heading"><div class="eyebrow">PROJECT / ADAS</div><h2>Issue Tracker</h2><div class="progress-line"><span>案例完成</span><b id="progress">0 / 5</b></div><div class="progress"><i id="progressBar"></i></div></div><div id="issues"></div><div class="aside-bottom"><h4>工程師筆記</h4><p>先重現、蒐集證據，再修復與驗證。所有儀器共享同一台虛擬 DUT。</p><button id="helpBtn" class="quiet wide">操作指南　?</button></div></aside>
-<section class="workspace"><div id="mission" class="mission"></div>
-<nav class="workspace-nav" aria-label="工作區">
-<button class="selected" data-view="lab">RD Lab</button><button data-view="issue">Issue Detail</button><button data-view="wiki">Wiki / Spec</button><button data-view="logs">Log Analyzer</button><button data-view="plan">Test Plan</button></nav>
-<div class="lab-grid" id="view-lab">
-<section class="panel dut"><div class="panel-title"><div><span class="eyebrow">DEVICE UNDER TEST</span><h2>AB-1000 <span class="muted small">ADAS Domain Controller</span></h2></div><span id="dutStatus" class="pill"></span></div>
-<div class="board-area"><div class="board"><div class="board-top"><span>AB-1000 / REV A01</span><span class="board-led" id="boardLed"></span></div><div class="board-grid"><div class="chip" data-chip="mcu"><small>SAFETY</small><b>MCU</b><em id="mcuState">OFF</em></div><div class="chip soc" data-chip="soc"><small>APPLICATION PROCESSOR</small><b>SoC</b><span>Hypervisor · Linux</span><em id="socState">OFF</em></div><div class="chip" data-chip="ram"><small>MEMORY</small><b>LPDDR</b><em id="ramState">OFF</em></div><div class="chip" data-chip="pmic"><small>POWER</small><b>PMIC</b><em id="pmicState">OFF</em></div><div class="chip" data-chip="ufs"><small>STORAGE</small><b>UFS</b><em id="ufsState">OFF</em></div><div class="chip" data-chip="qspi"><small>BOOT FLASH</small><b>QSPI</b><em id="qspiState">OFF</em></div><div class="chip" data-chip="phy"><small>NETWORK</small><b>ETH PHY</b><em id="phyState">OFF</em></div></div><div class="connector">▥　▥　▥　▥　▥　▥　▥　▥　▥</div></div></div>
-<div class="dut-metrics"><div><small>BOOT CHAIN</small><b id="activeChain">A</b></div><div><small>FIRMWARE</small><b id="fw">—</b></div><div><small>POWER CYCLES</small><b id="cycles">0</b></div><div><small>GUEST OS</small><b id="guest">OFF</b></div></div></section>
-<section class="panel power"><div class="panel-title"><div><span class="eyebrow">INSTRUMENT 01</span><h2>DC Power Supply</h2></div><span id="outputStatus" class="pill">OFF</span></div><div class="psu"><div class="readout"><div><small>OUTPUT VOLTAGE</small><strong id="voltageReading">0.00 <sub>V</sub></strong></div><div><small>OUTPUT CURRENT</small><strong id="currentReading">0.00 <sub>A</sub></strong></div></div><label>設定電壓 <output id="setV"></output><input id="voltage" type="range" min="6" max="16" step=".5"></label><label>電流上限 <output id="setA"></output><input id="currentLimit" type="range" min=".5" max="5" step=".5"></label><div class="button-row"><button id="powerBtn" class="primary">⏻ Power ON</button><button id="cycleBtn">Power Cycle</button></div></div><div class="split"><span>模擬負載</span><b id="powerMode">Standby</b></div><div class="split"><span>Boot Chain（關機切換）</span><div class="seg"><button id="chainA">A</button><button id="chainB">B</button></div></div></section>
-<section class="panel console"><div class="panel-title"><div><span class="eyebrow">INSTRUMENT 02</span><h2>UART Console</h2></div><div class="button-row"><span class="muted small">115200 · 8N1</span><button id="clearUart" class="tiny">Clear</button></div></div><div id="uart" class="log" tabindex="0"></div></section>
-<section class="panel terminal"><div class="panel-title"><div><span class="eyebrow">INSTRUMENT 03</span><h2>Linux Terminal</h2></div><button id="cmdHelp" class="tiny">指令表</button></div><div id="terminal" class="log terminal-log" tabindex="0"></div><form id="commandForm" class="command"><span>root@ab1000:~#</span><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="輸入 help 查看指令"><button type="submit">Run</button></form></section>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automotive Bits — ECU Workbench v0.3</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="mark">AB</span><div><b>AUTOMOTIVE BITS</b><small>ECU Engineering Workbench</small></div></div><span class="version">MODE C / v0.3</span><div class="spacer"></div><span id="saveStatus"></span><button data-action="help">操作指南</button><button data-action="reset" class="ghost">Reset</button></header>
+<div class="layout">
+<aside class="rail"><nav id="nav"></nav><div class="rail-bottom"><span class="dot"></span> LOCAL SESSION<br><small>Fictional ADAS platform</small></div></aside>
+<main><section id="workspace"></section></main>
 </div>
-<section class="panel workview" id="view-issue" hidden>
-<div class="panel-title"><div><span class="eyebrow">ENGINEERING TICKET</span><h2 id="ticketTitle">Issue Detail</h2></div><span id="ticketStatus" class="pill"></span></div>
-<div class="meta-grid" id="ticketMeta"></div><div class="workflow" id="workflow"></div>
-<h3>Investigation Notes</h3><p class="note">記錄假設、實驗方法、觀察結果及下一步。每個案例獨立保存。</p>
-<textarea id="investigation" rows="5" placeholder="例如：觀察到 Bootloader 停在映像驗證階段；待比較備援 Chain…"></textarea>
-<div class="button-row actionbar"><button id="saveNote" class="primary">新增調查紀錄</button><button id="exportReport">Export RCA (.md)</button></div><p id="noteStatus" class="note" role="status"></p>
-<h3>Evidence & Activity</h3><div id="timeline" class="timeline"></div>
-</section>
-<section class="panel workview" id="view-wiki" hidden>
-<div class="panel-title"><div><span class="eyebrow">TECHNICAL KNOWLEDGE BASE</span><h2>AB-1000 Engineering Wiki</h2></div></div><input id="wikiSearch" class="search" placeholder="搜尋文件、指令、規格…" aria-label="搜尋 Wiki">
-<div id="wikiList" class="wiki-list"></div><article id="wikiArticle" class="wiki-article"></article></section>
-<section class="panel workview" id="view-logs" hidden>
-<div class="panel-title"><div><span class="eyebrow">EVIDENCE ANALYSIS</span><h2>Log Analyzer</h2></div><button id="captureLog" class="primary">Capture DUT</button></div>
-<p class="note">將目前 DUT 的 UART、Terminal、測試結果與狀態保存為證據，並與同案例的正常板參考紀錄比較。</p>
-<div class="compare-controls"><label>Reference<select id="leftLog"></select></label><label>Observation<select id="rightLog"></select></label><label>Log type<select id="logType"><option value="uart">UART</option><option value="terminal">Terminal</option><option value="rd">RD Test Log</option></select></label></div>
-<div class="analyzer-controls"><input id="logFilter" placeholder="搜尋文字，例如 ERROR / timeout" aria-label="搜尋 Log"><label><input type="checkbox" id="diffOnly"> 僅顯示差異</label><button id="downloadLogs">Export (.txt)</button></div>
-<div id="logSummary" class="meta-grid"></div><div class="compare-grid"><div><h3 id="leftLabel">Reference</h3><div class="log comparison" id="leftLines"></div></div><div><h3 id="rightLabel">Observation</h3><div class="log comparison" id="rightLines"></div></div></div>
-<div class="actionbar"><button id="recordCompare">保存比較紀錄至 Issue</button></div><p id="compareFeedback" class="note" role="status"></p>
-</section>
-<section class="panel workview" id="view-plan" hidden>
-<div class="panel-title"><div><span class="eyebrow">PRODUCTION VALIDATION</span><h2>AB-1000 Test Plan</h2></div><span class="pill">TP-02 / Rev. 2</span></div><p class="note">每個測項皆讀取同一台 DUT 狀態；Run All 執行原有完整驗收流程。</p>
-<div class="test-table-wrap"><table class="test-table"><thead><tr><th>Test Item</th><th>Criteria</th><th>Result</th></tr></thead><tbody id="planRows"></tbody></table></div><div class="actionbar"><button id="planRun" class="primary">▶ Run All Tests</button><button id="exportTest">Export RD Log</button></div><p id="planState" class="note"></p><h3>RD Test Log</h3><pre id="rdLog" class="log comparison"></pre></section>
-</section>
-<section class="right"><section class="panel"><div class="panel-title"><div><span class="eyebrow">INSTRUMENT 04</span><h2>Firmware Flash</h2></div></div><div class="formfield"><label for="target">Target chain</label><select id="target"><option>A</option><option>B</option></select></div><div class="formfield"><label for="image">Firmware image</label><select id="image"><option value="1.0.0">AB-1000 v1.0.0 · Factory</option><option value="1.1.0">AB-1000 v1.1.0 · Maintenance</option></select></div><button id="flashBtn" class="wide">Flash & Verify</button><p id="flashInfo" class="note">關閉電源後才可執行燒錄。</p><div class="chain-status"><div>A <b id="imgA"></b></div><div>B <b id="imgB"></b></div></div></section>
-<section class="panel"><div class="panel-title"><div><span class="eyebrow">INSTRUMENT 05</span><h2>Test Station</h2></div></div><div id="testList"></div><button id="testBtn" class="primary wide">▶ Run Test Plan</button><p class="note" id="testInfo">執行量產與可靠度驗證。</p></section>
-<section class="panel report"><div class="panel-title"><div><span class="eyebrow">RCA / VALIDATION</span><h2>Issue Report</h2></div></div><div id="checklist"></div><label for="cause">Root Cause</label><select id="cause"></select><button id="submitReport" class="primary wide">提交分析報告</button><button id="hintBtn" class="quiet wide">需要診斷提示？</button><p id="feedback" class="note" role="status"></p></section></section>
-</main><footer><span>AB-1000 SIMULATION · 所有元件、韌體、數值與事件均為虛構教學模型</span><span id="footerStats"></span></footer>
-<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog">✕</button></div><div id="dialogContent"></div></dialog>
-<script src="./engine.js"></script><script src="./workflow.js"></script><script src="./app.js"></script><script src="./workspace.js"></script></body></html>
+<footer id="statusbar"></footer>
+<div id="context" class="context" hidden></div><dialog id="modal"><div class="dialog-head"><b id="modalTitle"></b><button data-action="close-modal">✕</button></div><div id="modalBody"></div></dialog>
+<script src="engine.js"></script><script src="workflow.js"></script><script src="app.js"></script></body></html>

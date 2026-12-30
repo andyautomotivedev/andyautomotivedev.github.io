@@ -29,7 +29,7 @@ Automotive Bits 是一個獨立的車用電子與嵌入式系統技術知識庫�
 
 透過獨立實驗及開源專案，探索嵌入式系統與汽車電子技術。
 
-[Explore Engineering Lab](/ecu-lab/index.html)
+[Explore Engineering Lab](/ecu-lab/)
 
 ## Automotive Perspectives
 
